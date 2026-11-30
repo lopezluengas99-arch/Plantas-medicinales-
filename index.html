@@ -2,158 +2,367 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>La planta Pestón</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Enciclopedia botánica y etnobotánica del Pestón, con identificación, hábitat, usos tradicionales y precauciones.">
+<meta name="theme-color" content="#173d2b">
+<title>Pestón | Enciclopedia botánica y herbolaria</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #eef5e9;
-  color: #26352b;
-  line-height: 1.7;
+:root{
+  --forest:#173d2b;--forest2:#24563b;--leaf:#6f9365;--sage:#dce8d8;
+  --cream:#f4f0e5;--paper:#fffdf8;--ink:#26352b;--muted:#657267;
+  --gold:#b99a5b;--line:#e4dfd1;--shadow:0 14px 40px #203b2812;
 }
-header {
-  background: #245b37;
-  color: white;
-  text-align: center;
-  padding: 40px 15px;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--forest2)}
+img{max-width:100%;display:block}
+button{font:inherit}
+.skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:12px;top:12px;background:white;padding:10px;z-index:200}
+.topline{height:5px;background:linear-gradient(90deg,var(--gold),var(--leaf),var(--forest))}
+.hero{
+ min-height:560px;display:flex;align-items:center;color:#fff;padding:70px max(7vw,24px);
+ background:linear-gradient(90deg,#102b20ed 0%,#173d2bbf 55%,#173d2b55 100%),
+ url("https://commons.wikimedia.org/wiki/Special:FilePath/Brickellia_veronicifolia.jpg") center/cover;
 }
-header h1 { font-size: 40px; }
-nav {
-  background: #173f28;
-  padding: 15px;
-  text-align: center;
+.hero-inner{max-width:780px}
+.eyebrow{letter-spacing:.19em;text-transform:uppercase;color:#e1d1a5;font-size:.78rem;font-weight:750}
+.hero h1{font-family:Georgia,serif;font-size:clamp(3.2rem,9vw,7rem);line-height:.98;margin:18px 0}
+.hero p{max-width:650px;font-size:clamp(1.05rem,2vw,1.25rem);color:#f2f4ef}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;border:1px solid #ffffffa8;border-radius:999px;padding:11px 19px;text-decoration:none;color:white;font-weight:700}
+.btn.primary{background:#f3ead5;color:var(--forest);border-color:#f3ead5}
+.nav-wrap{position:sticky;top:0;z-index:50;background:var(--forest);box-shadow:0 5px 20px #0002}
+nav{max-width:1200px;margin:auto;display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 14px}
+nav a{color:#f7f6ee;text-decoration:none;font-size:.82rem;font-weight:650;padding:8px 11px;border-radius:999px}
+nav a:hover,nav a:focus{background:#ffffff20;color:#f0dfb5}
+main{max-width:1120px;margin:auto;padding:20px 24px 70px}
+section{padding:62px 0;border-bottom:1px solid var(--line);scroll-margin-top:82px}
+.kicker{color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+h2{font:700 clamp(1.9rem,4vw,2.7rem)/1.15 Georgia,serif;color:var(--forest);margin:10px 0 22px}
+h3{color:var(--forest2);font-size:1.15rem;margin:18px 0 8px}
+p{margin:0 0 15px}
+.lead{font:1.2rem/1.8 Georgia,serif;color:#4d6152;max-width:850px}
+.note,.warning,.science{padding:19px 22px;border-radius:12px;margin:22px 0}
+.note{background:#e8f0e4;border-left:5px solid var(--leaf)}
+.warning{background:#fff1d9;border-left:5px solid #c28b31}
+.science{background:#e9f0f4;border-left:5px solid #668ca3}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px;margin:24px 0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.card .icon{font-size:1.8rem}
+.card h3{margin:8px 0}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#e3e9df;box-shadow:var(--shadow)}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:9px}
+table{width:100%;border-collapse:collapse;margin:20px 0;background:var(--paper);font-size:.94rem}
+th,td{padding:12px 14px;text-align:left;border:1px solid var(--line);vertical-align:top}
+th{background:var(--forest);color:white}
+tr:nth-child(even) td{background:#f0f4ec}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.pill{font-size:.78rem;background:var(--sage);color:var(--forest);padding:5px 11px;border-radius:99px;font-weight:700}
+ul{padding-left:22px}
+li{margin:5px 0}
+details{background:var(--paper);border:1px solid var(--line);padding:15px 18px;border-radius:12px;margin:11px 0}
+summary{cursor:pointer;color:var(--forest2);font-weight:750}
+details p{margin:12px 0 0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.gallery figure{margin:0;background:var(--paper);padding:12px;border:1px solid var(--line);border-radius:14px}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px}
+.gallery .pending{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,#e7eee2,#f5f0e2);color:#526653;border-radius:9px;padding:20px;font-weight:700}
+.sources a{overflow-wrap:anywhere}
+footer{background:var(--forest);color:#f5f3e9;text-align:center;padding:45px 20px}
+footer strong{font:700 1.8rem Georgia,serif}
+footer p{color:#dbe5da;margin:8px auto;max-width:700px}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+.backtop{position:fixed;right:17px;bottom:17px;background:var(--forest);color:white;border:0;border-radius:50%;width:46px;height:46px;cursor:pointer;box-shadow:var(--shadow)}
+@media(max-width:760px){
+ .hero{min-height:490px;padding:55px 24px}
+ nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
+ nav a{white-space:nowrap}
+ main{padding:12px 18px 50px}
+ section{padding:45px 0}
+ .split{grid-template-columns:1fr}
+ table{font-size:.82rem}
+ th,td{padding:9px}
 }
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 8px;
-  font-weight: bold;
-}
-section {
-  background: white;
-  max-width: 900px;
-  margin: 25px auto;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 3px 10px #0002;
-}
-h2 { color: #287443; }
-li { margin-bottom: 8px; }
-footer {
-  background: #173f28;
-  color: white;
-  text-align: center;
-  padding: 20px;
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
-
 <body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="topline"></div>
 
-<header>
-<h1>LA PLANTA PESTÓN</h1>
-<p>Conociendo una planta de la vegetación mexicana</p>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">Enciclopedia botánica · México</div>
+  <h1>PESTÓN</h1>
+  <p>Identificación botánica, conocimientos tradicionales y revisión responsable de la herbolaria asociada a este nombre popular.</p>
+  <div class="hero-actions">
+   <a class="btn primary" href="#introduccion">Explorar la enciclopedia</a>
+   <a class="btn" href="#identificacion">Ver identificación</a>
+  </div>
+ </div>
 </header>
 
-<nav>
-<a href="#quees">¿Qué es?</a>
-<a href="#caracteristicas">Características</a>
-<a href="#habitat">Hábitat</a>
-<a href="#usos">Usos</a>
-<a href="#cuidados">Cuidados</a>
+<div class="nav-wrap">
+<nav aria-label="Navegación principal">
+ <a href="#introduccion">Introducción</a>
+ <a href="#identificacion">Identificación</a>
+ <a href="#caracteristicas">Características</a>
+ <a href="#habitat">Hábitat</a>
+ <a href="#composicion">Composición</a>
+ <a href="#herbolaria">Herbolaria</a>
+ <a href="#medidas">Medidas</a>
+ <a href="#seguridad">Seguridad</a>
+ <a href="#conservacion">Conservación</a>
+ <a href="#fuentes">Bibliografía</a>
 </nav>
+</div>
 
-<section id="quees">
-<h2>¿Qué es la planta Pestón?</h2>
-<p>
-El Pestón, también conocido como Peistón o Peistón
-chiquito en algunas regiones, es un nombre común
-utilizado para identificar ciertas plantas silvestres.
-Una especie relacionada con este nombre es
-Brickellia veronicifolia, perteneciente a la familia
-de las Asteráceas.
-</p>
+<main id="contenido">
+<section id="introduccion" class="reveal">
+ <div class="kicker">01 · Presentación</div>
+ <h2>Introducción</h2>
+ <p class="lead">El nombre Pestón forma parte de los nombres populares con los que se conocen algunas plantas silvestres en México. Para estudiarlo correctamente es necesario relacionar el nombre local con una especie botánica identificable.</p>
+ <p>Esta enciclopedia toma como referencia principal a <i>Brickellia veronicifolia</i>, una especie de la familia Asteraceae que aparece asociada a nombres populares como Peistón en algunos registros mexicanos. La información se organiza desde la botánica, la etnobotánica y la seguridad en el uso de plantas.</p>
+ <p>La herbolaria tradicional reúne conocimientos sobre el reconocimiento y aprovechamiento de plantas transmitidos en comunidades. Documentar estos saberes es valioso, pero no significa que todos los usos populares hayan sido probados científicamente ni que una planta sea segura para ingerirse.</p>
+ <div class="note"><strong>Objetivo:</strong> ofrecer información clara y verificable, distinguir los reportes tradicionales de la evidencia experimental y evitar atribuirle propiedades o dosis que no estén respaldadas por fuentes fiables.</div>
 </section>
 
-<section id="caracteristicas">
-<h2>Características principales</h2>
-<ul>
-<li>Es una planta de crecimiento arbustivo.</li>
-<li>Puede alcanzar aproximadamente entre 40 y 90 centímetros de altura.</li>
-<li>Presenta numerosas ramas.</li>
-<li>Sus hojas son pequeñas y de forma ovalada.</li>
-<li>Produce flores pequeñas agrupadas en conjuntos.</li>
-<li>Sus flores pueden ser blancas o ligeramente rosadas.</li>
-</ul>
+<section id="identificacion" class="reveal">
+ <div class="kicker">02 · Identidad científica</div>
+ <h2>Identificación botánica</h2>
+ <div class="split">
+  <div>
+   <h3><i>Brickellia veronicifolia</i></h3>
+   <p>Es la especie de referencia utilizada en esta página. Pertenece a las Asteraceae, una familia muy amplia que incluye plantas como girasoles, margaritas y numerosas hierbas y arbustos.</p>
+   <div class="pills"><span class="pill">Familia: Asteraceae</span><span class="pill">Género: Brickellia</span><span class="pill">Especie: veronicifolia</span></div>
+   <p><strong>Nombre común estudiado:</strong> Peistón/Pestón, según el registro regional. Los nombres comunes no son exclusivos de una sola especie.</p>
+  </div>
+  <figure>
+   <img class="photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Brickellia_veronicifolia.jpg" alt="Ejemplar de Brickellia veronicifolia">
+   <figcaption>Fotografía enlazada desde Wikimedia Commons. Comprueba la ficha original y su licencia antes de reutilizarla o modificarla.</figcaption>
+  </figure>
+ </div>
+ <h3>Clasificación taxonómica</h3>
+ <table>
+  <thead><tr><th>Nivel</th><th>Clasificación</th></tr></thead>
+  <tbody>
+   <tr><td>Reino</td><td>Plantae</td></tr>
+   <tr><td>Grupo</td><td>Plantas vasculares (Tracheophyta)</td></tr>
+   <tr><td>Orden</td><td>Asterales</td></tr>
+   <tr><td>Familia</td><td>Asteraceae</td></tr>
+   <tr><td>Género</td><td><i>Brickellia</i></td></tr>
+   <tr><td>Especie</td><td><i>Brickellia veronicifolia</i></td></tr>
+  </tbody>
+ </table>
+ <div class="warning"><strong>Precaución con el nombre:</strong> en fuentes regionales también se ha reportado “Pestón” para <i>Ageratina petiolaris</i> (sinónimo histórico: <i>Eupatorium petiolare</i>). Esta es otra especie. Para asegurar que la página corresponda a la planta de tu comunidad, compara hojas, flores, tallos y, de ser posible, consulta un herbario o especialista local.</div>
+ <p><strong>Identificación definitiva:</strong> el nombre científico debe confirmarse con un ejemplar o fotografías claras de la planta local. No se debe concluir que cualquier planta llamada Pestón es <i>Brickellia veronicifolia</i>.</p>
 </section>
 
-<section id="habitat">
-<h2>Origen y hábitat</h2>
-<p>
-Esta especie es originaria de México y se desarrolla
-en diferentes ambientes naturales, como matorrales,
-bosques de encino y zonas de vegetación silvestre.
-Puede encontrarse en distintas regiones del país.
-</p>
+<section id="caracteristicas" class="reveal">
+ <div class="kicker">03 · Descripción morfológica</div>
+ <h2>Características físicas</h2>
+ <p>Las descripciones botánicas de <i>Brickellia veronicifolia</i> la presentan como una planta arbustiva ramificada. La forma y el tamaño pueden variar por edad, ambiente y población; las cifras deben leerse como rangos de referencia de una descripción taxonómica, no como medidas obligatorias de cada ejemplar.</p>
+ <div class="grid">
+  <article class="card"><div class="icon">🌿</div><h3>Hojas</h3><p>Las hojas se describen como opuestas, de forma ovada a casi redondeada, con margen crenado o dentado. El tamaño y la presencia de pelos o glándulas son rasgos útiles para compararla con especies parecidas.</p></article>
+  <article class="card"><div class="icon">🌱</div><h3>Tallos</h3><p>Presenta tallos ramificados. Para identificar un ejemplar conviene observar si son herbáceos o leñosos en la base, su color, textura y disposición de las ramas.</p></article>
+  <article class="card"><div class="icon">🌼</div><h3>Flores</h3><p>Las flores de las Asteraceae se agrupan en capítulos. En <i>Brickellia</i> son pequeñas y tubulares; deben examinarse la forma de la inflorescencia y las brácteas.</p></article>
+  <article class="card"><div class="icon">🌾</div><h3>Frutos y semillas</h3><p>Como otras Asteraceae, produce frutos secos tipo aquenio/cipsela. En muchas especies presentan un vilano que facilita la dispersión por el viento.</p></article>
+ </div>
+ <h3>Medidas morfológicas</h3>
+ <p>Las cifras siguientes son rangos de referencia atribuidos a descripciones botánicas consultadas previamente para esta especie. Revisa la monografía taxonómica enlazada en bibliografía para confirmar el detalle antes de usarlas en un trabajo formal.</p>
+ <table>
+  <thead><tr><th>Elemento</th><th>Rango reportado</th><th>Equivalente aproximado</th></tr></thead>
+  <tbody>
+   <tr><td>Altura de la planta</td><td>50–90 cm</td><td>0.50–0.90 m</td></tr>
+   <tr><td>Largo de la hoja</td><td>4–15 mm</td><td>0.4–1.5 cm</td></tr>
+   <tr><td>Ancho de la hoja</td><td>7–25 mm</td><td>0.7–2.5 cm</td></tr>
+   <tr><td>Largo de la corola</td><td>6–7.5 mm</td><td>0.6–0.75 cm</td></tr>
+   <tr><td>Largo del fruto</td><td>3–4 mm</td><td>0.3–0.4 cm</td></tr>
+  </tbody>
+ </table>
+ <div class="science">Las características de raíz, aroma, textura, color preciso y época de floración pueden requerir observación de ejemplares locales y una descripción taxonómica completa. No se deben inventar medidas cuando no estén disponibles.</div>
+ <h3>Galería de observación</h3>
+ <div class="gallery">
+  <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brickellia_veronicifolia.jpg" alt="Vista general de Brickellia veronicifolia"><figcaption>Vista general: fotografía de referencia de la especie.</figcaption></figure>
+  <figure><div class="pending">Fotografía local de las hojas<br>Agregar imagen propia</div><figcaption>Hojas: fotografiar ambas caras y su unión al tallo.</figcaption></figure>
+  <figure><div class="pending">Fotografía local de flores<br>Agregar imagen propia</div><figcaption>Flores: incluir un acercamiento nítido de los capítulos.</figcaption></figure>
+  <figure><div class="pending">Fotografía de tallo y raíz<br>Agregar imagen propia</div><figcaption>Tallo y raíz: documentar solo con una planta identificada.</figcaption></figure>
+ </div>
 </section>
 
-<section id="usos">
-<h2>Usos tradicionales</h2>
-<p>
-En la medicina tradicional algunas plantas conocidas
-como Pestón o Peistón se han utilizado para diferentes
-malestares. Los usos documentados varían dependiendo
-de la región y de la especie identificada.
-</p>
-<ul>
-<li>Se le atribuyen usos tradicionales para molestias estomacales.</li>
-<li>Algunas referencias mencionan su uso tradicional para dolores articulares.</li>
-<li>También se han registrado usos en la medicina veterinaria tradicional.</li>
-</ul>
-<p>
-<strong>Importante:</strong> Estos usos no demuestran que
-la planta sea un tratamiento médico seguro o eficaz.
-No debe consumirse ni utilizarse como medicamento
-sin orientación de un profesional.
-</p>
+<section id="habitat" class="reveal">
+ <div class="kicker">04 · Ecología</div>
+ <h2>Hábitat y distribución</h2>
+ <p><i>Brickellia veronicifolia</i> es una especie nativa de Norteamérica con registros en México y el sur de Estados Unidos. Los registros de herbarios y bases botánicas permiten conocer los sitios donde se han recolectado ejemplares, pero no significan que la planta esté presente en todos los lugares de un estado.</p>
+ <div class="grid">
+  <article class="card"><h3>Distribución</h3><p>Se han reportado ejemplares en distintas regiones de México. Para conocer la presencia exacta en una localidad, deben consultarse registros de herbarios y bases de datos de biodiversidad.</p></article>
+  <article class="card"><h3>Ambiente</h3><p>La descripción de su hábitat debe basarse en etiquetas de colecta y floras regionales. No es adecuado asignarle un tipo de suelo o clima único sin verificar la localidad.</p></article>
+  <article class="card"><h3>Altitud</h3><p>La altitud puede variar entre registros. Es mejor citar el dato de cada ejemplar de herbario que generalizar un rango sin fuente.</p></article>
+ </div>
+ <h3>Reproducción y ciclo de vida</h3>
+ <p>La reproducción sexual ocurre mediante semillas producidas en los frutos. Para describir germinación, requerimientos de luz, humedad, temperatura o propagación vegetativa se necesitan estudios específicos de la especie. No se presentan aquí instrucciones de cultivo como si estuvieran experimentalmente validadas.</p>
 </section>
 
-<section id="cuidados">
-<h2>Cuidados y conservación</h2>
-<ul>
-<li>Identificar correctamente la especie antes de cultivarla.</li>
-<li>Evitar dañar las plantas que crecen de manera silvestre.</li>
-<li>Conservar su hábitat natural.</li>
-<li>Observar las condiciones de suelo y humedad de la región donde crece.</li>
-</ul>
+<section id="composicion" class="reveal">
+ <div class="kicker">05 · Fitoquímica</div>
+ <h2>Propiedades y composición</h2>
+ <p>Las plantas producen metabolitos primarios y secundarios. En la familia Asteraceae se estudian grupos como flavonoides, terpenoides y compuestos fenólicos; sin embargo, no es correcto atribuir automáticamente esos componentes a una especie concreta solo porque pertenezca a esa familia.</p>
+ <div class="note"><strong>Estado de la información:</strong> esta página no afirma una lista de moléculas específicas ni concentraciones para <i>Brickellia veronicifolia</i> sin una publicación analítica que las confirme.</div>
+ <h3>¿Qué tendría que demostrar un análisis?</h3>
+ <ul>
+  <li>Que el material vegetal fue identificado por un especialista y respaldado por un ejemplar de herbario.</li>
+  <li>Qué parte de la planta se analizó: hoja, tallo, raíz, flor o planta completa.</li>
+  <li>Qué método de extracción y análisis se utilizó.</li>
+  <li>Qué moléculas se identificaron y en qué concentración.</li>
+  <li>Si la actividad observada fue química, celular, animal o clínica.</li>
+ </ul>
+ <div class="science">Detectar un compuesto en laboratorio no demuestra que una infusión o remedio casero sea eficaz o seguro. La concentración, la preparación y la exposición pueden ser muy diferentes.</div>
 </section>
 
-<section>
-<h2>Importancia ecológica</h2>
-<p>
-Las plantas silvestres forman parte de los ecosistemas,
-contribuyen a la biodiversidad y pueden proporcionar
-alimento y refugio para diferentes organismos.
-Por eso es importante conocerlas y protegerlas.
-</p>
+<section id="herbolaria" class="reveal">
+ <div class="kicker">06 · Etnobotánica</div>
+ <h2>Usos en la herbolaria tradicional</h2>
+ <p>Los estudios etnobotánicos registran qué plantas mencionan las personas, para qué las usan y cómo describen su preparación. Un registro de uso es evidencia de una práctica cultural, no una prueba clínica de eficacia.</p>
+ <h3>Uso tradicional reportado</h3>
+ <p>Un estudio etnobotánico de la zona oriental de Aguascalientes publicado en 2024 registra a <i>Brickellia veronicifolia</i> con el nombre Peistón y menciona su uso tradicional para molestias estomacales. El reporte documenta conocimiento local; no establece que la planta trate enfermedades digestivas ni determina una dosis segura.</p>
+ <h3>Partes y formas de preparación</h3>
+ <p>La parte utilizada y la forma de preparación deben tomarse directamente de cada fuente etnobotánica y especificarse por comunidad. No se debe asumir que se usa la planta completa, que se prepara en infusión o que una práctica de una región se aplica a todas las demás.</p>
+ <table>
+  <thead><tr><th>Tipo de dato</th><th>Qué significa</th><th>Qué no demuestra</th></tr></thead>
+  <tbody>
+   <tr><td>Uso reportado por habitantes</td><td>Existe una práctica o conocimiento local documentado.</td><td>No demuestra eficacia ni seguridad.</td></tr>
+   <tr><td>Prueba fitoquímica</td><td>Se detectaron sustancias en una muestra.</td><td>No demuestra que cure una enfermedad.</td></tr>
+   <tr><td>Ensayo de laboratorio</td><td>Se observó una actividad bajo condiciones controladas.</td><td>No equivale a un tratamiento probado en personas.</td></tr>
+   <tr><td>Ensayo clínico</td><td>Evalúa resultados y seguridad en personas.</td><td>Debe revisarse su calidad, tamaño y reproducibilidad.</td></tr>
+  </tbody>
+ </table>
+ <div class="warning"><strong>No hay una dosis de consumo establecida en esta página.</strong> No se proporcionan cantidades para preparar o ingerir remedios. La identificación equivocada, la variación química y la posible toxicidad hacen insegura la automedicación con plantas silvestres.</div>
 </section>
 
-<section>
-<h2>Conclusión</h2>
-<p>
-La planta Pestón es un ejemplo de los conocimientos
-tradicionales relacionados con la vegetación mexicana.
-Conocer sus características, distribución y usos
-permite valorar la biodiversidad de nuestro país
-y fomentar el cuidado de las plantas silvestres.
-</p>
+<section id="medidas" class="reveal">
+ <div class="kicker">07 · Datos cuantitativos</div>
+ <h2>Medidas y cantidades documentadas</h2>
+ <p>La información cuantitativa disponible debe separar las medidas botánicas de las cantidades de extracto utilizadas en experimentos. No se deben convertir concentraciones de laboratorio en dosis para personas.</p>
+ <table>
+  <thead><tr><th>Variable</th><th>Dato disponible en esta ficha</th><th>Interpretación</th></tr></thead>
+  <tbody>
+   <tr><td>Altura</td><td>50–90 cm (rango de referencia)</td><td>Descripción morfológica; puede variar.</td></tr>
+   <tr><td>Largo de hoja</td><td>4–15 mm (rango de referencia)</td><td>Medida de descripción taxonómica.</td></tr>
+   <tr><td>Ancho de hoja</td><td>7–25 mm (rango de referencia)</td><td>Medida de descripción taxonómica.</td></tr>
+   <tr><td>Corola</td><td>6–7.5 mm (rango de referencia)</td><td>Medida floral.</td></tr>
+   <tr><td>Fruto</td><td>3–4 mm (rango de referencia)</td><td>Medida del fruto seco.</td></tr>
+   <tr><td>Dosis medicinal</td><td>No establecida</td><td>No recomendar consumo.</td></tr>
+   <tr><td>Concentración de extractos</td><td>No consignada aquí</td><td>Requiere artículo experimental específico.</td></tr>
+  </tbody>
+ </table>
 </section>
+
+<section id="seguridad" class="reveal">
+ <div class="kicker">08 · Salud y precauciones</div>
+ <h2>Beneficios investigados y seguridad</h2>
+ <p>Los usos tradicionales pueden orientar preguntas de investigación, pero no bastan para establecer beneficios terapéuticos. Para hablar de eficacia en personas se requieren estudios clínicos adecuados y reproducibles.</p>
+ <h3>Precauciones generales</h3>
+ <ul>
+  <li>No recolectar ni consumir una planta sin identificación botánica confiable.</li>
+  <li>No asumir que una especie es segura por ser natural o por utilizarse tradicionalmente.</li>
+  <li>No usarla para sustituir tratamientos indicados por profesionales de salud.</li>
+  <li>Evitar preparados caseros de plantas silvestres cuando se desconoce su composición o toxicidad.</li>
+  <li>Ante una exposición accidental o una reacción adversa, solicitar orientación médica o toxicológica.</li>
+ </ul>
+ <div class="warning"><strong>Información no establecida:</strong> esta ficha no determina contraindicaciones específicas, interacciones, toxicidad, dosis ni seguridad durante embarazo o lactancia para <i>Brickellia veronicifolia</i>. La falta de datos no significa que sea inocua.</div>
+</section>
+
+<section id="conservacion" class="reveal">
+ <div class="kicker">09 · Conservación</div>
+ <h2>Cultivo, conservación e importancia ecológica</h2>
+ <p>Antes de cultivar o recolectar una planta silvestre es necesario confirmar la especie. La conservación responsable evita extraer ejemplares de poblaciones pequeñas y procura mantener el hábitat donde crecen.</p>
+ <div class="grid">
+  <article class="card"><div class="icon">🔎</div><h3>Identificar</h3><p>Registrar fotografías de la planta completa, hojas, flores, frutos y tallos. Anotar localidad y fecha, sin arrancar ejemplares innecesariamente.</p></article>
+  <article class="card"><div class="icon">🌱</div><h3>Reproducir</h3><p>Consultar protocolos de propagación específicos o asesoría de un jardín botánico antes de recolectar semillas o material vegetal.</p></article>
+  <article class="card"><div class="icon">🌎</div><h3>Conservar</h3><p>Proteger la vegetación nativa, evitar la extracción excesiva y respetar las normas de las áreas naturales.</p></article>
+ </div>
+ <h3>Importancia cultural</h3>
+ <p>Los nombres locales y las prácticas relacionadas con las plantas forman parte del patrimonio biocultural. Registrar quién utiliza un nombre, en qué localidad y para qué propósito ayuda a evitar confusiones y a conservar conocimientos comunitarios con respeto.</p>
+</section>
+
+<section id="conclusion" class="reveal">
+ <div class="kicker">10 · Reflexión final</div>
+ <h2>Conclusión</h2>
+ <p class="lead">Estudiar el Pestón implica unir la observación de la naturaleza con la investigación científica y el respeto por los conocimientos tradicionales.</p>
+ <p>La referencia a <i>Brickellia veronicifolia</i> permite organizar una descripción botánica y revisar reportes etnobotánicos asociados al nombre Peistón. Sin embargo, los nombres populares pueden variar y aplicarse a especies distintas. Por eso, la identificación de la planta de una comunidad concreta es el paso fundamental antes de atribuirle características o usos.</p>
+ <p>La herbolaria representa una parte importante de la cultura, pero el uso responsable exige distinguir tradición, investigación de laboratorio y evidencia clínica. Conservar las plantas y documentarlas correctamente ayuda a proteger tanto la biodiversidad como el conocimiento de las comunidades.</p>
+</section>
+
+<section id="fuentes" class="reveal sources">
+ <div class="kicker">11 · Referencias</div>
+ <h2>Bibliografía y fuentes de consulta</h2>
+ <p>Consulta las fichas originales para confirmar taxonomía, medidas, distribución, métodos y licencia de las imágenes antes de entregar o publicar el trabajo.</p>
+ <details open>
+  <summary>Flora of North America</summary>
+  <p>Referencia taxonómica para descripciones morfológicas y distribución de especies de Norteamérica.</p>
+  <a href="https://www.efloras.org/" target="_blank" rel="noopener">https://www.efloras.org/</a>
+ </details>
+ <details>
+  <summary>Herbario Nacional de México y datos abiertos UNAM</summary>
+  <p>Registros de ejemplares botánicos que permiten revisar localidad, fecha de colecta e identificación.</p>
+  <a href="https://datosabiertos.unam.mx/" target="_blank" rel="noopener">https://datosabiertos.unam.mx/</a>
+ </details>
+ <details>
+  <summary>eFloraMex</summary>
+  <p>Información florística y taxonómica de las plantas de México.</p>
+  <a href="https://www.efloramex.ib.unam.mx/" target="_blank" rel="noopener">https://www.efloramex.ib.unam.mx/</a>
+ </details>
+ <details>
+  <summary>Investigación etnobotánica en Aguascalientes (2024)</summary>
+  <p>Consulta el artículo para revisar el registro de Peistón, el contexto regional, las menciones y la metodología del estudio.</p>
+  <a href="https://www.scielo.org.mx/scielo.php?lng=en&nrm=iso&pid=S2007-90282024000200019&script=sci_arttext&tlng=es" target="_blank" rel="noopener">Abrir artículo en SciELO México</a>
+ </details>
+ <details>
+  <summary>Plants of the World Online — Royal Botanic Gardens, Kew</summary>
+  <p>Base de datos para comprobar nombres científicos aceptados y distribución.</p>
+  <a href="https://powo.science.kew.org/" target="_blank" rel="noopener">https://powo.science.kew.org/</a>
+ </details>
+ <details>
+  <summary>Wikimedia Commons — fotografía</summary>
+  <p>Revisa la página del archivo para comprobar autoría, licencia y atribución de la fotografía enlazada en esta página.</p>
+  <a href="https://commons.wikimedia.org/wiki/File:Brickellia_veronicifolia.jpg" target="_blank" rel="noopener">Ficha de la fotografía</a>
+ </details>
+</section>
+</main>
 
 <footer>
-<p>Proyecto escolar: La planta Pestón</p>
-<p>Conocer la naturaleza es aprender a protegerla.</p>
+ <strong>PESTÓN</strong>
+ <p>Enciclopedia botánica · Herbolaria tradicional · Biodiversidad mexicana</p>
+ <p>Material educativo. La información no sustituye la identificación profesional ni la orientación médica.</p>
+ <p id="year"></p>
 </footer>
 
+<button class="backtop" id="backtop" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+<script>
+document.getElementById("year").textContent = "© " + new Date().getFullYear();
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll(".reveal").forEach((section) => revealObserver.observe(section));
+
+document.getElementById("backtop").addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
 </body>
 </html>
